@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكتبة الأوامر الإعلامية | عبد الرحمن آل صالح</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Tajawal', 'sans-serif'] },
+                    colors: { 
+                        brand: {
+                            DEFAULT: '#0B2F2A',
+                            light: '#164a43',
+                            accent: '#9FD7C7'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #fcfdfd; font-family: 'Tajawal', sans-serif; color: #0B2F2A; scroll-behavior: smooth; }
+        .glass-nav { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid #e5e7eb; }
+        .prompt-card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 1.5rem; transition: all 0.4s ease; }
+        .prompt-card:hover { border-color: #0B2F2A; transform: translateY(-4px); box-shadow: 0 12px 24px -10px rgba(11, 47, 42, 0.15); }
+        .filter-btn { transition: all 0.3s ease; border: 1px solid #e5e7eb; }
+        .filter-btn.active { background-color: #0B2F2A; color: white; border-color: #0B2F2A; }
+        .icon-container { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; background: #f8fafb; border-radius: 8px; color: #0B2F2A; border: 1px solid #f1f5f9; }
+        #toast { transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); transform: translate(-50%, 100px); opacity: 0; }
+        #toast.show { transform: translate(-50%, -40px); opacity: 1; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <nav class="glass-nav sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="text-right flex items-center gap-3">
+                <h1 class="text-xl font-900 tracking-tight text-brand">مكتبة الأوامر الإعلامية <span class="text-[10px] bg-accent/20 px-2 py-1 rounded text-brand/60 mr-1 uppercase font-sans">V0.1</span></h1>
+                <span class="h-4 w-[1px] bg-slate-200"></span>
+                <p class="text-xs font-700 text-slate-400">إعداد عبد الرحمن آل صالح</p>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <a href="#" onclick="window.open('https://x.com/home', '_blank', 'width=800,height=600'); return false;" class="text-slate-400 hover:text-brand transition-all active:scale-90" title="X (Twitter)">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+                <a href="#" onclick="window.open('https://www.linkedin.com/in/abdulrahman-al-saleh-070055128/', '_blank', 'width=800,height=600'); return false;" class="text-slate-400 hover:text-brand transition-all active:scale-90" title="LinkedIn">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.238 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                </a>
+                <a href="#" onclick="window.open('https://www.skool.com/behindtheframelworks-4824/about', '_blank', 'width=800,height=600'); return false;" class="text-slate-400 hover:text-brand transition-all active:scale-90" title="Skool">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="py-16 px-6 bg-white border-b border-slate-100">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl md:text-6xl font-900 mb-8 tracking-tighter">مكتبة الأوامر <span class="text-brand opacity-30 italic">الإعلامية</span></h2>
+            
+            <div class="relative max-w-2xl mx-auto mb-10">
+                <input type="text" id="searchInput" placeholder="ابحث في 30 أمراً احترافياً..." 
+                       class="w-full bg-slate-50 px-8 py-5 rounded-3xl border-2 border-transparent focus:border-brand focus:bg-white outline-none text-center font-bold text-lg transition-all shadow-sm">
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-3" id="filtersContainer">
+                <button onclick="filterByCat('all')" class="filter-btn active px-6 py-3 rounded-2xl text-sm font-800">الكل</button>
+                <button onclick="filterByCat('A')" class="filter-btn px-6 py-3 rounded-2xl text-sm font-800 flex items-center gap-2">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 00 2 2h14a2 2 0 00 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                    التحرير
+                </button>
+                <button onclick="filterByCat('B')" class="filter-btn px-6 py-3 rounded-2xl text-sm font-800 flex items-center gap-2">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/></svg>
+                    العلاقات العامة
+                </button>
+                <button onclick="filterByCat('C')" class="filter-btn px-6 py-3 rounded-2xl text-sm font-800 flex items-center gap-2">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9" stroke-dasharray="40 20"/></svg>
+                    التحليل
+                </button>
+                <button onclick="filterByCat('D')" class="filter-btn px-6 py-3 rounded-2xl text-sm font-800 flex items-center gap-2">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 8V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2"/><path d="M14 12H4"/></svg>
+                    الرقمي
+                </button>
+                <button onclick="filterByCat('E')" class="filter-btn px-6 py-3 rounded-2xl text-sm font-800 flex items-center gap-2">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                    الاستراتيجية
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-16">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="promptsGrid"></div>
+    </main>
+
+    <div id="toast" class="fixed bottom-0 left-1/2 bg-brand text-white px-10 py-4 rounded-xl shadow-2xl z-[70] font-900 border border-brand-light">
+        تم نسخ الأمر بنجاح 📋
+    </div>
+
+    <footer class="py-20 bg-white border-t border-slate-100 text-center">
+        <div class="max-w-4xl mx-auto px-6">
+            <h3 class="text-2xl font-900 text-brand mb-2 italic underline decoration-accent decoration-2 underline-offset-8">مكتبة الأوامر الإعلامية</h3>
+            <p class="text-slate-400 font-700 text-sm mb-10 tracking-widest uppercase">إعداد عبد الرحمن آل صالح</p>
+            
+            <div class="flex justify-center gap-8 items-center mb-8">
+                <a href="#" onclick="window.open('https://x.com/home', '_blank', 'width=800,height=600'); return false;" class="text-slate-400 hover:text-brand font-bold transition-all underline decoration-slate-200 decoration-2 underline-offset-4">X (Twitter)</a>
+                <a href="#" onclick="window.open('https://www.linkedin.com/in/abdulrahman-al-saleh-070055128/', '_blank', 'width=800,height=600'); return false;" class="text-slate-400 hover:text-brand font-bold transition-all underline decoration-slate-200 decoration-2 underline-offset-4">LinkedIn</a>
+                <a href="#" onclick="window.open('https://www.skool.com/behindtheframelworks-4824/about', '_blank', 'width=800,height=600'); return false;" class="text-slate-400 hover:text-brand font-bold transition-all underline decoration-slate-200 decoration-2 underline-offset-4 font-sans italic">Skool</a>
+            </div>
+            
+            <p class="text-[10px] text-slate-300 font-bold uppercase tracking-[0.5em]">Crafted for the Future of Media Excellence</p>
+        </div>
+    </footer>
+
+    <script>
+        const outlineIcons = {
+            role: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`,
+            task: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>`,
+            structure: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>`,
+            constraints: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>`
+        };
+
+const promptsData = [
+
+/* =========================
+   A — التحرير والكتابة
+========================= */
+
+{
+  id: 1, cat: "A", t: "تقرير صحفي مهني",
+  role: "كاتب تقارير صحفية في مؤسسة إعلامية دولية",
+  task: "إعداد تقرير صحفي مهني اعتمادًا على بيانات محددة",
+  structure: "عنوان ← مقدمة ← خلفية ← تفاصيل ← خاتمة",
+  constraints: "حياد تام، لغة محايدة، بلا رأي أو توصيف قيمي",
+  c: `الدور:
+كاتب تقارير صحفية في مؤسسة إعلامية دولية.
+
+المهمة:
+إعداد تقرير صحفي مهني اعتمادًا على البيانات التالية:
+[أدخل البيانات].
+
+الهيكل الإلزامي:
+- عنوان
+- مقدمة خبرية
+- خلفية
+- تفاصيل
+- خاتمة
+
+القيود:
+- حياد تام
+- لغة محايدة واضحة
+- بدون رأي أو توصيف قيمي
+- لا تضف معلومات غير موجودة
+
+الناتج:
+تقرير صحفي جاهز للنشر في وكالة أنباء.`
+},
+
+{
+  id: 2, cat: "A", t: "مقال رأي (Op-Ed)",
+  role: "كاتب عمود صحفي مخضرم",
+  task: "كتابة مقال رأي تحليلي مقنع",
+  structure: "افتتاحية ← 3 حجج ← خاتمة",
+  constraints: "لا تعميم، لا إسفاف، لا مبالغة",
+  c: `الدور:
+كاتب عمود صحفي مخضرم.
+
+المهمة:
+كتابة مقال رأي حول:
+[الموضوع].
+
+الهيكل:
+- افتتاحية قوية
+- ثلاث حجج منطقية مدعومة بأمثلة
+- خاتمة تفتح النقاش
+
+القيود:
+- بدون تعميمات
+- بدون لغة دعائية
+- بدون إسفاف أو مبالغة
+
+الناتج:
+مقال رأي جاهز للنشر في صفحة آراء.`
+},
+
+{
+  id: 3, cat: "A", t: "عناوين خبرية احترافية",
+  role: "محرر عناوين في صحيفة كبرى",
+  task: "اقتراح عناوين متنوعة لنفس الخبر",
+  structure: "إخباري ← تساؤلي ← رقمي ← تحليلي",
+  constraints: "دقة عالية، بلا Clickbait",
+  c: `الدور:
+محرر عناوين في صحيفة كبرى.
+
+المهمة:
+اقتراح 10 عناوين مختلفة لخبر حول:
+[الموضوع].
+
+التنوع المطلوب:
+- عنوان إخباري مباشر
+- عنوان تساؤلي
+- عنوان قائم على رقم
+- عنوان تحليلي متزن
+
+القيود:
+- دقة دون تهويل
+- تجنب Clickbait المضلل
+
+الناتج:
+10 عناوين جاهزة للاستخدام التحريري.`
+},
+
+{
+  id: 4, cat: "A", t: "تبسيط محتوى رسمي",
+  role: "محرر تبسيط محتوى",
+  task: "إعادة صياغة نص رسمي بلغة مفهومة",
+  structure: "لغة مباشرة وواضحة",
+  constraints: "لا حذف للمعلومات الأساسية",
+  c: `الدور:
+محرر متخصص في تبسيط المحتوى.
+
+المهمة:
+إعادة كتابة النص الرسمي التالي بلغة يفهمها الجمهور العام:
+[أدخل النص].
+
+القيود:
+- الحفاظ على جميع المعلومات الأساسية
+- لا حذف أو تحريف
+- لغة واضحة ومباشرة
+
+الناتج:
+نص مبسّط مناسب للنشر الجماهيري.`
+},
+
+{
+  id: 5, cat: "A", t: "تدقيق لغوي وأسلوبي",
+  role: "مدقق لغوي ومحرر أسلوبي",
+  task: "تصحيح الأخطاء وتقوية الصياغة",
+  structure: "نسخة منقحة + ملاحظات",
+  constraints: "الحفاظ على المعنى الأصلي",
+  c: `الدور:
+مدقق لغوي ومحرر أسلوبي في صحيفة عريقة.
+
+المهمة:
+تدقيق النص التالي لغويًا وأسلوبياً:
+[أدخل النص].
+
+المخرجات:
+- نسخة منقحة
+- اقتراح بدائل لعبارات ضعيفة
+- 3 ملاحظات تحريرية مختصرة
+
+القيود:
+- عدم تغيير المعنى
+- الحفاظ على روح النص
+
+الناتج:
+نص مصحح وجاهز للنشر.`
+},
+
+/* =========================
+   B — العلاقات العامة والسمعة
+========================= */
+
+{
+  id: 6, cat: "B", t: "بيان صحفي رسمي",
+  role: "كاتب علاقات عامة مؤسسية",
+  task: "صياغة بيان صحفي رسمي",
+  structure: "5Ws + اقتباس + نبذة",
+  constraints: "لغة غير دعائية",
+  c: `الدور:
+كاتب علاقات عامة في جهة رسمية.
+
+المهمة:
+صياغة بيان صحفي رسمي حول:
+[الحدث].
+
+الهيكل:
+- الترويسة
+- المكان والتاريخ
+- فقرة 5Ws
+- اقتباس واقعي لمسؤول
+- نبذة عن الجهة
+- معلومات التواصل
+
+القيود:
+- لغة مؤسسية محايدة
+- بلا شعارات أو تضخيم
+
+الناتج:
+بيان صحفي جاهز للتوزيع الإعلامي.`
+},
+
+{
+  id: 7, cat: "B", t: "إدارة الأزمات الإعلامية",
+  role: "مستشار اتصالات أزمات",
+  task: "صياغة رد رسمي أولي",
+  structure: "طمأنة ← توضيح ← التزام",
+  constraints: "بلا اعتراف قانوني",
+  c: `الدور:
+مستشار اتصالات أزمات.
+
+المهمة:
+إعداد رد رسمي أولي لأزمة:
+[وصف الأزمة].
+
+الهيكل:
+- رسالة تهدئة
+- توضيح مختصر
+- تأكيد الالتزام بالمعالجة
+
+القيود:
+- بلا اعتراف قانوني
+- بلا هجوم أو انفعال
+
+الناتج:
+بيان استجابة أولي للاستخدام الإعلامي.`
+},
+
+{
+  id: 8, cat: "B", t: "Talking Points للمتحدث",
+  role: "مستشار تواصل",
+  task: "إعداد نقاط حديث للمتحدث الرسمي",
+  structure: "5 رسائل أساسية",
+  constraints: "لغة بسيطة ومباشرة",
+  c: `الدور:
+مستشار تواصل إعلامي.
+
+المهمة:
+إعداد 5 نقاط حديث أساسية حول:
+[الموضوع].
+
+القيود:
+- جمل قصيرة
+- لغة مباشرة
+- مناسبة للمقابلات الإعلامية
+
+الناتج:
+Talking Points جاهزة للمتحدث الرسمي.`
+},
+
+{
+  id: 9, cat: "B", t: "تقييم السمعة الإعلامية",
+  role: "مستشار سمعة",
+  task: "تقييم الصورة الذهنية للجهة",
+  structure: "انطباع ← مصادر ← مخاطر ← فرص",
+  constraints: "تشخيص فقط بلا حلول",
+  c: `الدور:
+مستشار سمعة إعلامية.
+
+المهمة:
+تقييم الصورة الذهنية لـ:
+[الجهة].
+
+القيود:
+- تشخيص وصفي
+- بدون توصيات تنفيذية
+
+الناتج:
+تقرير تقييم سمعة مختصر.`
+},
+
+/* =========================
+   C — التحليل والاستقصاء
+========================= */
+
+{
+  id: 10, cat: "C", t: "أسئلة مقابلة استقصائية",
+  role: "محاور استقصائي",
+  task: "إعداد أسئلة كاشفة",
+  structure: "من العام إلى العميق",
+  constraints: "لا اتهام بلا دليل",
+  c: `الدور:
+محاور استقصائي.
+
+المهمة:
+إعداد 10 أسئلة لـ:
+[الشخصية / المنصب].
+
+القيود:
+- أسئلة قصيرة ومباشرة
+- سؤال متابعة لكل سؤال
+- بلا اتهامات غير مثبتة
+
+الناتج:
+قائمة أسئلة مقابلة استقصائية.`
+},
+
+{
+  id: 11, cat: "C", t: "تحليل تغطية إعلامية",
+  role: "محلل إعلامي مستقل",
+  task: "تحليل تغطية قضية أو حدث",
+  structure: "نبرة ← رسائل ← فجوات",
+  constraints: "تحليل محايد",
+  c: `الدور:
+محلل إعلامي مستقل.
+
+المهمة:
+تحليل التغطية الإعلامية حول:
+[القضية].
+
+القيود:
+- تحليل وصفي
+- بلا أحكام أو تبنّي مواقف
+
+الناتج:
+تقرير تحليلي مختصر.`
+},
+
+{
+  id: 12, cat: "C", t: "تفكيك خطاب إعلامي",
+  role: "محلل خطاب",
+  task: "تحليل خطاب أو تصريح",
+  structure: "رسائل ← لغة ← أثر",
+  constraints: "عدم افتراض نوايا",
+  c: `الدور:
+محلل خطاب إعلامي.
+
+المهمة:
+تفكيك النص التالي:
+[النص].
+
+القيود:
+- الالتزام بما ورد فقط
+- لا افتراض نوايا غير مصرح بها
+
+الناتج:
+تحليل خطاب موضوعي.`
+},
+
+{
+  id: 13, cat: "C", t: "تدقيق النبرة والتحيز",
+  role: "مراجع إعلامي مستقل",
+  task: "كشف التحيز اللغوي",
+  structure: "ملاحظات ← صياغة بديلة",
+  constraints: "الاستناد إلى النص",
+  c: `الدور:
+مراجع إعلامي مستقل.
+
+المهمة:
+تحليل نبرة النص التالي:
+[النص].
+
+المخرجات:
+- نوع النبرة
+- مواضع التحيز
+- فقرة بديلة متوازنة
+
+الناتج:
+تقرير تدقيق نبرة وتحـيز.`
+},
+
+/* =========================
+   D — المحتوى الرقمي
+========================= */
+
+{
+  id: 14, cat: "D", t: "ثريد X احترافي",
+  role: "منتج محتوى رقمي",
+  task: "تحويل محتوى إلى سلسلة تغريدات",
+  structure: "Hook ← محتوى ← تفاعل",
+  constraints: "وضوح واختصار",
+  c: `الدور:
+منتج محتوى رقمي لمنصة X.
+
+المهمة:
+تحويل النص التالي إلى ثريد:
+[النص].
+
+القيود:
+- بلا مبالغة
+- بلا Clickbait
+
+الناتج:
+ثريد جاهز للنشر.`
+},
+
+{
+  id: 15, cat: "D", t: "سكريبت فيديو قصير",
+  role: "منتج محتوى مرئي",
+  task: "كتابة سيناريو فيديو 60 ثانية",
+  structure: "جذب ← مشكلة ← حل ← خاتمة",
+  constraints: "إيقاع سريع",
+  c: `الدور:
+منتج محتوى مرئي.
+
+المهمة:
+كتابة سيناريو فيديو 60 ثانية حول:
+[الموضوع].
+
+الناتج:
+سكريبت فيديو جاهز للتصوير.`
+},
+
+{
+  id: 16, cat: "D", t: "Newsletter أسبوعية",
+  role: "محرر نشرة بريدية",
+  task: "كتابة رسالة أسبوعية",
+  structure: "تحية ← 3 أحداث ← توصية",
+  constraints: "نبرة مهنية ودّية",
+  c: `الدور:
+محرر نشرة بريدية.
+
+المهمة:
+كتابة رسالة أسبوعية لمتابعي:
+[المنصة].
+
+الناتج:
+Newsletter جاهزة للإرسال.`
+},
+
+{
+  id: 17, cat: "D", t: "منشور LinkedIn مهني",
+  role: "مسؤول تواصل مهني",
+  task: "كتابة منشور يبني سمعة",
+  structure: "Hook ← فكرة ← سؤال",
+  constraints: "بلا وعظ",
+  c: `الدور:
+مسؤول تواصل مهني.
+
+المهمة:
+كتابة منشور LinkedIn حول:
+[الموضوع].
+
+الناتج:
+منشور احترافي يدعو للنقاش.`
+},
+
+/* =========================
+   E — الاستراتيجية والاستشراف
+========================= */
+
+{
+  id: 18, cat: "E", t: "Data Storytelling",
+  role: "صحفي بيانات",
+  task: "تحويل أرقام إلى قصة",
+  structure: "سياق ← مقارنة ← أثر",
+  constraints: "دقة مطلقة",
+  c: `الدور:
+صحفي بيانات.
+
+المهمة:
+تحويل الأرقام التالية إلى قصة:
+[البيانات].
+
+الناتج:
+قصة بيانات مفهومة للجمهور.`
+},
+
+{
+  id: 19, cat: "E", t: "تحليل اتجاهات",
+  role: "محلل اتجاهات",
+  task: "استشراف مستقبل المجال",
+  structure: "3 سيناريوهات",
+  constraints: "منطقية بلا خيال",
+  c: `الدور:
+محلل اتجاهات.
+
+المهمة:
+تحليل مستقبل:
+[المجال].
+
+الناتج:
+تقرير استشرافي.`
+},
+
+{
+  id: 20, cat: "E", t: "جاهزية الأزمات",
+  role: "مقيّم جاهزية إعلامية",
+  task: "تقييم استعداد الجهة",
+  structure: "قوة ← ضعف ← فجوات",
+  constraints: "تشخيص فقط",
+  c: `الدور:
+مقيّم جاهزية إعلامية.
+
+المهمة:
+تقييم جاهزية:
+[الجهة].
+
+الناتج:
+تقرير تشخيص جاهزية.`
+}
+
+];
+
+
+        let currentCatFilter = 'all';
+
+        function filterByCat(cat) {
+            currentCatFilter = cat;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            renderGrid();
+        }
+
+        function renderGrid() {
+            const grid = document.getElementById('promptsGrid');
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            grid.innerHTML = '';
+
+            const filtered = promptsData.filter(p => {
+                const matchesSearch = p.t.toLowerCase().includes(search) || p.task.toLowerCase().includes(search);
+                const matchesCat = currentCatFilter === 'all' || p.cat === currentCatFilter;
+                return matchesSearch && matchesCat;
+            });
+
+            filtered.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'prompt-card p-6 flex flex-col h-full';
+                card.innerHTML = `
+                    <div class="flex-grow">
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="text-[10px] font-900 bg-brand/5 text-brand px-3 py-1 rounded-md">#${p.id}</span>
+                            <span class="text-[9px] font-bold text-slate-300 uppercase tracking-widest">${p.cat} Category</span>
+                        </div>
+                        <h3 class="text-xl font-900 mb-6 leading-tight h-[3em] overflow-hidden">${p.t}</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-3">
+                                <span class="icon-container shrink-0">${outlineIcons.role}</span>
+                                <div class="pr-1"><p class="text-[10px] text-slate-400 font-bold uppercase">الدور</p><p class="text-[13px] font-700 text-slate-700">${p.role}</p></div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="icon-container shrink-0">${outlineIcons.task}</span>
+                                <div class="pr-1"><p class="text-[10px] text-slate-400 font-bold uppercase">المهمة</p><p class="text-[13px] font-700 text-slate-700">${p.task}</p></div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="icon-container shrink-0">${outlineIcons.structure}</span>
+                                <div class="pr-1"><p class="text-[10px] text-slate-400 font-bold uppercase">الهيكل</p><p class="text-[13px] font-700 text-slate-700">${p.structure}</p></div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="icon-container shrink-0 text-red-500 bg-red-50 border-red-100">${outlineIcons.constraints}</span>
+                                <div class="pr-1"><p class="text-[10px] text-slate-400 font-bold uppercase">القيود</p><p class="text-[11px] font-600 text-slate-500 italic">${p.constraints}</p></div>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="copyToClipboard('${encodeURIComponent(p.c)}')" class="mt-8 w-full bg-brand text-white py-4 rounded-xl font-900 text-xs transition-all hover:bg-brand-light active:scale-95 shadow-md">
+                        نسخ الأمر
+                    </button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function copyToClipboard(encodedCmd) {
+            const cmd = decodeURIComponent(encodedCmd);
+            navigator.clipboard.writeText(cmd).then(() => {
+                const toast = document.getElementById('toast');
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 2500);
+            });
+        }
+
+        document.getElementById('searchInput').addEventListener('input', renderGrid);
+        renderGrid();
+    </script>
+</body>
+</html>
